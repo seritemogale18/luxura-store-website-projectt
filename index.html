@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXARA | Timeless Elegance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-ivory: #fdf9f5;
+      --color-charcoal: #1a1a1a;
+      --color-gold: #d4af37;
+      --color-gold-light: #e8c97c;
+      --color-gold-dark: #b8860b;
+      --color-bg: #000;
+      --radius-s: 6px;
+      --radius-m: 12px;
+      --radius-l: 20px;
+      --radius-xl: 30px;
+      --shadow-light: 0 4px 20px rgba(212,175,55,0.15);
+      --shadow-mid: 0 8px 40px rgba(212,175,55,0.25);
+      --shadow-hover: 0 15px 60px rgba(212,175,55,0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--color-ivory);
+      background-color: var(--color-bg);
+      background-image: url('https://images.unsplash.com/photo-1759318015870-3b59e6b710df?w=1920&q=85');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212,175,55, 0.2);
+      color: var(--color-ivory);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--color-ivory);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--color-gold);
+      text-shadow: 0 0 10px rgba(212,175,55, 0.5);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--color-ivory);
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-gold);
+      transition: width 0.4s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-cta {
+      background: var(--color-gold);
+      color: #000;
+      padding: 0.7rem 1.6rem;
+      border-radius: var(--radius-m);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 0 15px rgba(212,175,55, 0.3);
+      font-size: 1.05rem;
+    }
+
+    .header-cta:hover {
+      background: var(--color-gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 0 25px rgba(212,175,55, 0.5);
+    }
+
+    /* ===== FLOATING ORBS ===== */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,0.6), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(30px);
+      opacity: 0.4;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 5%;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 5.2rem;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      transform: translateY(50px);
+      text-shadow: 0 0 20px rgba(212,175,55, 0.3);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      opacity: 0;
+      transform: translateY(40px);
+      color: #ddd;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 8rem 5%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 3.2rem;
+      margin-bottom: 4rem;
+      position: relative;
+      color: var(--color-gold);
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+      margin: 1.2rem auto;
+      border-radius: 2px;
+    }
+
+    /* ===== NEW PRODUCT GRID LAYOUT ===== */
+    .products-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 3rem;
+      padding: 0 1rem;
+    }
+
+    .product-card {
+      background: rgba(20, 20, 20, 0.7);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-light);
+      opacity: 0;
+      transform: translateY(60px);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      position: relative;
+      transition: all 0.6s ease;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, var(--color-gold), var(--color-gold-light), var(--color-gold));
+      z-index: -1;
+      border-radius: var(--radius-xl);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    .product-card:hover::before {
+      opacity: 0.3;
+    }
+
+    .product-img {
+      height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: rgba(0,0,0,0.3);
+      padding: 1.5rem;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.7s ease;
+    }
+
+    .product-card:hover .product-img img {
+      transform: scale(1.15);
+    }
+
+    .product-info {
+      padding: 2rem;
+      text-align: center;
+      background: rgba(15, 15, 15, 0.8);
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .product-price {
+      color: var(--color-gold);
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: var(--radius-m);
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      font-size: 1.1rem;
+      border: 2px solid var(--color-gold);
+      background: transparent;
+      color: var(--color-gold);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--color-gold);
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(212,175,55, 0.4);
+    }
+
+    /* FOOTER */
+    footer {
+      background: rgba(5, 5, 5, 0.9);
+      color: #aaa;
+      padding: 5rem 5% 3rem;
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(212,175,55, 0.1);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .footer-col h4 {
+      font-size: 1.4rem;
+      margin-bottom: 1.4rem;
+      color: var(--color-gold);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col a {
+      color: #bbb;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.8rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--color-gold);
+      transform: translateX(6px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2.5rem;
+      border-top: 1px solid #333;
+      color: #777;
+      font-size: 1rem;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      header { padding: 1.2rem 4%; }
+      nav ul { gap: 1.8rem; }
+      .hero h1 { font-size: 3.2rem; }
+      .hero p { font-size: 1.2rem; }
+      section { padding: 5rem 4%; }
+      .section-title { font-size: 2.6rem; }
+      .products-container { grid-template-columns: 1fr; gap: 2.5rem; }
+      .product-img { height: 300px; }
+      .product-price { font-size: 1.2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.6rem; }
+      .section-title { font-size: 2.2rem; }
+      .logo { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✦ HEADER -->
+  <header id="header">
+    <a href="#" class="logo">LUXARA<span>.</span></a>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#collections">Signature Pieces</a></li>
+        <li><a href="#accessories">Fine Accessories</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20place%20an%20order!" 
+       class="header-cta" target="_blank">Order</a>
+  </header>
+
+  <!-- ✦ FLOATING ORBS -->
+  <div class="orb" style="width: 150px; height: 150px; top: 10%; left: 5%; opacity: 0.3;"></div>
+  <div class="orb" style="width: 100px; height: 100px; top: 70%; left: 90%; opacity: 0.25;"></div>
+  <div class="orb" style="width: 220px; height: 220px; top: 45%; left: 35%; opacity: 0.15;"></div>
+  <div class="orb" style="width: 80px; height: 80px; top: 20%; left: 85%; opacity: 0.4;"></div>
+  <div class="orb" style="width: 120px; height: 120px; top: 80%; left: 15%; opacity: 0.2;"></div>
+
+  <!-- ✦ HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Timeless <span style="color:var(--color-gold)">Luxury</span></h1>
+      <p>Exquisitely crafted accessories — where heritage meets innovation, and elegance becomes eternal.</p>
+      <a href="#collections" class="btn" style="border-color:var(--color-gold); color:var(--color-gold); background:transparent;">Discover Collection</a>
+    </div>
+  </section>
+
+  <!-- ✦ SIGNATURE PIECES (Handbags) -->
+  <section id="collections">
+    <h2 class="section-title">Signature Pieces</h2>
+    <div class="products-container">
+      <!-- Handbag 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1603567364858-8e3362d9f040?w=800&auto=format&fit=crop&q=80" 
+               alt="Luxury black leather handbag" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 9,850</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20black%20leather%20handbag." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Handbag 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1685800750376-f4497f5da428?w=800&auto=format&fit=crop&q=80" 
+               alt="Tan structured leather tote" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 11,200</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20tan%20leather%20tote." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Handbag 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1524498250077-390f9e378fc0?w=800&auto=format&fit=crop&q=80" 
+               alt="Gold-accented clutch" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 7,400</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20gold-accented%20clutch." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✦ FINE ACCESSORIES (Jewelry, Watches, Sunglasses) -->
+  <section id="accessories">
+    <h2 class="section-title">Fine Accessories</h2>
+    <div class="products-container">
+      <!-- Jewelry 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1569397288884-4d43d6738fbd?w=800&auto=format&fit=crop&q=80" 
+               alt="Gold pendant necklace" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 6,200</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20gold%20pendant." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Jewelry 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1611583027838-515a1087afdb?w=800&auto=format&fit=crop&q=80" 
+               alt="Diamond drop earrings" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 7,850</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20diamond%20earrings." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Jewelry 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://plus.unsplash.com/premium_photo-1681276170423-2c60b95094b4?w=800&auto=format&fit=crop&q=80" 
+               alt="Gold chain bracelet" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 4,900</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20gold%20bracelet." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Watch 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1616928231359-fc8b7e244c3b?w=800&auto=format&fit=crop&q=80" 
+               alt="Classic black dial wristwatch" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 13,500</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20black%20dial%20watch." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Watch 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1618337978865-f02783a02355?w=800&auto=format&fit=crop&q=80" 
+               alt="Minimalist silver watch" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 9,900</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20silver%20minimalist%20watch." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Watch 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1661097233075-ec829c76cb06?w=800&auto=format&fit=crop&q=80" 
+               alt="Rose gold ladies' watch" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 10,800</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20rose%20gold%20watch." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Sunglasses 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1624545104844-0d342896e7a6?w=800&auto=format&fit=crop&q=80" 
+               alt="Gold aviator sunglasses" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 3,600</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20gold%20aviators." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Sunglasses 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1653038282660-266890e79e59?w=800&auto=format&fit=crop&q=80" 
+               alt="Black round sunglasses" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 2,900</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20black%20round%20sunglasses." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+      <!-- Sunglasses 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1519536884455-1a7a58a25322?w=800&auto=format&fit=crop&q=80" 
+               alt="Gold cat-eye sunglasses" 
+               loading="lazy" decoding="async">
+        </div>
+        <div class="product-info">
+          <div class="product-price">R 3,200</div>
+          <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20to%20order%20the%20gold%20cat-eye%20sunglasses." 
+             class="btn" target="_blank">Order Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✦ CONTACT -->
+  <section id="contact" style="text-align:center; padding-bottom:6rem;">
+    <h2 class="section-title">Personal Service</h2>
+    <p style="font-size:1.3rem; max-width:700px; margin:0 auto 2.5rem; color:#ddd;">
+      Every piece is presented with care — and so is every conversation.
+    </p>
+    <a href="https://wa.me/27123456789?text=Hello%20LUXARA,%20I'd%20like%20a%20personal%20consultation." 
+       class="btn" target="_blank" style="font-size:1.2rem; padding:0.9rem 2.2rem;">
+      WhatsApp Consultation →
+    </a>
+  </section>
+
+  <!-- ✦ FOOTER -->
+  <footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>LUXARA</h4>
+        <p style="color:#999; line-height:1.7; font-size:1.05rem;">
+          Crafted for those who define elegance — not follow it.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#collections">Signature Pieces</a></li>
+          <li><a href="#accessories">Fine Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Bespoke Design</a></li>
+          <li><a href="#">Gift Concierge</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://wa.me/27123456789" target="_blank">WhatsApp</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 LUXARA. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // ✦ FLOATING ORBS (Enhanced)
+    document.addEventListener('DOMContentLoaded', () => {
+      const orbs = document.querySelectorAll('.orb');
+      orbs.forEach((orb, i) => {
+        // Parallax effect
+        document.addEventListener('mousemove', (e) => {
+          const x = (e.clientX / window.innerWidth) * 20;
+          const y = (e.clientY / window.innerHeight) * 20;
+          orb.style.transform = `translate(${x * (i * 0.1)}px, ${y * (i * 0.1)}px)`;
+        });
+      });
+
+      // ✦ HEADER SCROLL
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 50);
+      });
+
+      // ✦ SCROLL ANIMATIONS
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.classList.contains('product-card') ? (i * 0.1) : 0;
+            entry.target.style.transitionDelay = `${delay}s`;
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      // Hero text
+      document.querySelectorAll('.hero h1, .hero p').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(50px)';
+        observer.observe(el);
+      });
+
+      // Products & section titles
+      document.querySelectorAll('.product-card, .section-title').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = el.classList.contains('section-title') 
+          ? 'translateY(30px)' 
+          : 'translateY(60px)';
+        observer.observe(el);
+      });
+    });
+  </script>
+
+</body>
+</html>
